@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1040" viewBox="0 0 1440 1040">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5"
+            orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowLoop" markerWidth="10" markerHeight="10" refX="9" refY="5"
+            orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/>
+    </marker>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f9fc"/>
+      <stop offset="100%" stop-color="#eef4f3"/>
+    </linearGradient>
+    <linearGradient id="masterFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="slaveFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#dcfce7"/>
+    </linearGradient>
+    <linearGradient id="adjustFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="finalFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf2f8"/>
+      <stop offset="100%" stop-color="#fce7f3"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 34px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #172033; }
+      .subtitle { font: 400 16px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #64748b; }
+      .section { font: 700 18px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1e293b; }
+      .node-title { font: 700 19px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1e293b; }
+      .node-text { font: 400 14px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; }
+      .small { font: 400 13px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #64748b; }
+      .code { font: 600 14px "Cascadia Code", Consolas, monospace; fill: #334155; }
+      .edge-label { font: 600 13px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; }
+      .panel { fill: #ffffff; stroke: #dbe3ec; stroke-width: 1.5; }
+      .node { stroke-width: 1.8; }
+      .edge { fill: none; stroke: #475569; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .loop { fill: none; stroke: #0f766e; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="1040" fill="url(#background)"/>
+  <circle cx="1340" cy="58" r="170" fill="#d9ebe7" opacity="0.38"/>
+  <circle cx="84" cy="930" r="210" fill="#dbeafe" opacity="0.28"/>
+
+  <text x="52" y="66" class="title">test1.py 主从架构与动态改写流程</text>
+  <text x="53" y="98" class="subtitle">LangGraph · 主节点规划 / 从节点执行 / 工具结果驱动 rewrite 与 overwrite</text>
+
+  <rect x="42" y="126" width="910" height="860" rx="26" class="panel" filter="url(#shadow)"/>
+  <text x="72" y="164" class="section">执行图</text>
+  <text x="152" y="164" class="small">实线表示主流程，绿色回边表示可继续执行</text>
+
+  <rect x="976" y="126" width="422" height="860" rx="26" class="panel" filter="url(#shadow)"/>
+  <text x="1008" y="164" class="section">状态与策略</text>
+
+  <!-- START -->
+  <rect x="368" y="184" width="124" height="42" rx="21" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="430" y="211" text-anchor="middle" class="code">START</text>
+
+  <!-- Master plan -->
+  <rect x="260" y="255" width="340" height="92" rx="17" fill="url(#masterFill)"
+        stroke="#3b82f6" class="node"/>
+  <circle cx="286" cy="281" r="12" fill="#2563eb"/>
+  <text x="286" y="286" text-anchor="middle" fill="#ffffff"
+        font-family="Microsoft YaHei" font-size="13" font-weight="700">主</text>
+  <text x="310" y="286" class="node-title">master_plan</text>
+  <text x="286" y="316" class="node-text">读取 task，生成初始 plan</text>
+  <text x="286" y="337" class="code">plan = [calculate(...)]</text>
+
+  <!-- Slave execute -->
+  <rect x="260" y="386" width="340" height="108" rx="17" fill="url(#slaveFill)"
+        stroke="#22c55e" class="node"/>
+  <circle cx="286" cy="412" r="12" fill="#16a34a"/>
+  <text x="286" y="417" text-anchor="middle" fill="#ffffff"
+        font-family="Microsoft YaHei" font-size="13" font-weight="700">从</text>
+  <text x="310" y="417" class="node-title">slave_execute</text>
+  <text x="286" y="447" class="node-text">取出 plan 第一项并调用工具</text>
+  <text x="286" y="469" class="code">calculate → 99</text>
+  <text x="445" y="469" class="code">compare → 99 ≥ 90</text>
+
+  <!-- Master adjust -->
+  <rect x="260" y="533" width="340" height="108" rx="17" fill="url(#adjustFill)"
+        stroke="#f59e0b" class="node"/>
+  <circle cx="286" cy="559" r="12" fill="#d97706"/>
+  <text x="286" y="564" text-anchor="middle" fill="#ffffff"
+        font-family="Microsoft YaHei" font-size="13" font-weight="700">主</text>
+  <text x="310" y="564" class="node-title">master_adjust</text>
+  <text x="286" y="594" class="node-text">消费最新 tool_result</text>
+  <text x="286" y="616" class="node-text">选择改写策略，并更新 plan / draft</text>
+
+  <!-- Decision -->
+  <polygon points="430,676 588,744 430,812 272,744" fill="#fffaf0"
+           stroke="#d97706" stroke-width="2"/>
+  <text x="430" y="730" text-anchor="middle" class="node-title">继续执行？</text>
+  <text x="430" y="754" text-anchor="middle" class="code">plan 非空</text>
+  <text x="430" y="775" text-anchor="middle" class="code">turn &lt; max_turns</text>
+
+  <!-- Finalize -->
+  <rect x="280" y="844" width="300" height="70" rx="17" fill="url(#finalFill)"
+        stroke="#ec4899" class="node"/>
+  <text x="430" y="872" text-anchor="middle" class="node-title">finalize</text>
+  <text x="430" y="896" text-anchor="middle" class="node-text">draft → final_answer</text>
+
+  <!-- END -->
+  <rect x="378" y="935" width="104" height="36" rx="18" fill="#334155"/>
+  <text x="430" y="958" text-anchor="middle" fill="#ffffff"
+        font-family="Cascadia Code, Consolas, monospace" font-size="14" font-weight="600">END</text>
+
+  <!-- Main edges -->
+  <path d="M 430 226 L 430 255" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 430 347 L 430 386" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 430 494 L 430 533" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 430 641 L 430 676" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 430 812 L 430 844" class="edge" marker-end="url(#arrow)"/>
+  <text x="441" y="832" class="edge-label">否</text>
+  <path d="M 430 914 L 430 935" class="edge" marker-end="url(#arrow)"/>
+
+  <!-- Loop edge -->
+  <path d="M 588 744 L 724 744 L 724 440 L 605 440" class="loop"
+        marker-end="url(#arrowLoop)"/>
+  <circle cx="724" cy="744" r="4" fill="#0f766e"/>
+  <rect x="618" y="521" width="132" height="30" rx="15" fill="#ccfbf1" stroke="#5eead4"/>
+  <text x="684" y="541" text-anchor="middle" class="edge-label">是：继续下一步</text>
+  <text x="738" y="593" class="small">回到从节点</text>
+  <text x="738" y="613" class="small">执行新追加的步骤</text>
+
+  <!-- Shared state -->
+  <rect x="1006" y="188" width="362" height="224" rx="17" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="1028" y="220" class="section">共享 State</text>
+  <rect x="1028" y="239" width="318" height="34" rx="8" fill="#e2e8f0"/>
+  <text x="1040" y="261" class="code">plan · 待执行步骤</text>
+  <rect x="1028" y="280" width="318" height="34" rx="8" fill="#dbeafe"/>
+  <text x="1040" y="302" class="code">draft · 主节点当前答案</text>
+  <rect x="1028" y="321" width="318" height="34" rx="8" fill="#dcfce7"/>
+  <text x="1040" y="343" class="code">tool_results · 工具输出</text>
+  <rect x="1028" y="362" width="318" height="34" rx="8" fill="#fef3c7"/>
+  <text x="1040" y="384" class="code">revisions · 改写记录</text>
+
+  <!-- Master responsibility -->
+  <rect x="1006" y="435" width="362" height="106" rx="17" fill="#eff6ff" stroke="#93c5fd"/>
+  <circle cx="1031" cy="461" r="11" fill="#2563eb"/>
+  <text x="1031" y="466" text-anchor="middle" fill="#ffffff"
+        font-family="Microsoft YaHei" font-size="12" font-weight="700">主</text>
+  <text x="1052" y="467" class="node-title">主节点职责</text>
+  <text x="1028" y="496" class="node-text">拆分任务、决定后续步骤、维护最终草稿</text>
+  <text x="1028" y="519" class="node-text">根据每次工具结果重新评估计划</text>
+
+  <!-- Slave responsibility -->
+  <rect x="1006" y="564" width="362" height="106" rx="17" fill="#f0fdf4" stroke="#86efac"/>
+  <circle cx="1031" cy="590" r="11" fill="#16a34a"/>
+  <text x="1031" y="595" text-anchor="middle" fill="#ffffff"
+        font-family="Microsoft YaHei" font-size="12" font-weight="700">从</text>
+  <text x="1052" y="596" class="node-title">从节点职责</text>
+  <text x="1028" y="625" class="node-text">只执行一个计划步骤，不自行改变最终目标</text>
+  <text x="1028" y="648" class="node-text">返回 output、ok 和 hint 供主节点判断</text>
+
+  <!-- Rewrite strategy -->
+  <rect x="1006" y="693" width="362" height="225" rx="17" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="1028" y="726" class="section">改写策略</text>
+
+  <rect x="1028" y="746" width="318" height="72" rx="12" fill="#ecfdf5" stroke="#34d399"/>
+  <text x="1043" y="772" class="code">rewrite</text>
+  <text x="1125" y="772" class="node-text">保留旧上下文，追加新事实</text>
+  <text x="1043" y="798" class="small">例：99 ≥ 90 → 追加 compare 步骤</text>
+
+  <rect x="1028" y="830" width="318" height="72" rx="12" fill="#fdf2f8" stroke="#f9a8d4"/>
+  <text x="1043" y="856" class="code">overwrite</text>
+  <text x="1135" y="856" class="node-text">用权威结果替换旧草稿</text>
+  <text x="1043" y="882" class="small">例：compare 返回结论 → 替换 draft</text>
+
+  <!-- Legend footer -->
+  <rect x="70" y="887" width="278" height="38" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <line x1="88" y1="906" x2="125" y2="906" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="137" y="911" class="small">主流程</text>
+  <line x1="213" y1="906" x2="250" y2="906" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrowLoop)"/>
+  <text x="262" y="911" class="small">循环</text>
+</svg>
