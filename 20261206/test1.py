@@ -1,16 +1,4 @@
-"""一个简易的 LangGraph 主从架构，支持根据中间工具结果动态改写结果。
 
-流程：
-    master_plan -> slave_execute -> master_adjust
-                         ^                 |
-                         +------ 未完成 ----+
-                                           |
-                                        finalize
-
-其中 master_adjust 可以：
-1. rewrite：保留原草稿，在其后追加新信息并调整计划；
-2. overwrite：用权威的工具结果替换原草稿，避免旧假设残留。
-"""
 
 from __future__ import annotations
 
