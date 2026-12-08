@@ -1,21 +1,4 @@
-"""图片中的 Text-to-SQL LangGraph 流程。
 
-主链路：
-    用户问题
-      -> 意图/权限校验
-      -> Schema 检索
-      -> SQL 生成
-      -> 多层 SQL 校验
-      -> EXPLAIN + 执行
-      -> 结果校验
-      -> 自然语言回答
-
-异常链路：
-    - 权限不允许：直接拒绝。
-    - SQL 校验失败：带着失败原因回到 SQL 生成节点重试。
-    - 查询结果为空或执行异常：回到 SQL 生成节点重试。
-    - 超过最大尝试次数：进入 failure 节点并输出失败原因。
-"""
 
 from __future__ import annotations
 
@@ -78,7 +61,6 @@ FORBIDDEN_WORDS = ("删除", "修改", "更新", "插入", "清空", "建表", "
 
 
 def initialize_demo_database() -> None:
-    """创建演示库；实际项目可换成 PostgreSQL/MySQL 等连接。"""
     DB.executescript(
         """
         CREATE TABLE IF NOT EXISTS products (
